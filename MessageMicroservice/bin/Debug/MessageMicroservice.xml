@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MessageMicroservice</name>
+    </assembly>
+    <members>
+        <member name="M:MessageMicroservice.Controllers.MessageController.ValidateTokenAndGetUserId(System.String)">
+            <summary>
+            Проверяет токен и возвращает ID пользователя.
+            </summary>
+        </member>
+        <member name="M:MessageMicroservice.Controllers.MessageController.GetMessagesByUsername(System.String)">
+            <summary>
+            Получить все сообщения по UserName.
+            </summary>
+        </member>
+        <member name="M:MessageMicroservice.Controllers.MessageController.GetMessagesByUsernameAndChatName(System.String,System.String)">
+            <summary>
+            Получить все сообщения пользователя по UserName и ChatName.
+            </summary>
+        </member>
+        <member name="M:MessageMicroservice.Controllers.MessageController.SendMessage(MessageMicroservice.Models.DTO.SendMessageRequest)">
+            <summary>
+            Написать сообщение пользователя по UserName и ChatName.
+            </summary>
+        </member>
+    </members>
+</doc>

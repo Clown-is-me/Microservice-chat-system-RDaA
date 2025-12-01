@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "fDpShwRZh7QmzufiBfEMWfh1eQZS89davgLTU6E+q94=",
+  "Source": "MessageMicroservice",
+  "BasePath": "_content/MessageMicroservice",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ChatMicroservice</name>
+    </assembly>
+    <members>
+        <member name="T:ChatMicroservice.Controllers.ChatController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.#ctor(ChatMicroservice.Context.ApplicationContext,Microsoft.Extensions.Configuration.IConfiguration,UserIdProducer,Microsoft.Extensions.Logging.ILogger{ChatMicroservice.Controllers.ChatController})">
+            <summary>
+            
+            </summary>
+            <param name="context"></param>
+            <param name="configuration"></param>
+            <param name="userIdProducer"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.ValidateTokenAndGetUserId(System.String)">
+            <summary>
+            Проверяет токен и возвращает ID пользователя.
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.GetMyChats">
+            <summary>
+            Получить список чатов, в которых состоит пользователь.
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.CreateChat(ChatMicroservice.Models.DTO.ChatCreateDto)">
+            <summary>
+            Создает новый чат.
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.SearchChats(System.String)">
+            <summary>
+            Поиск чатов по параметру Search.
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.GetGroupChats(System.Boolean)">
+            <summary>
+            Получить групповые/не групповые чаты.
+            </summary>
+        </member>
+        <member name="M:ChatMicroservice.Controllers.ChatController.AddMemberToChat(ChatMicroservice.Models.DTO.AddMemberDto)">
+            <summary>
+            Добавляет участника в чат по ChatId и UserName участника.
+            </summary>
+        </member>
+        <member name="P:ChatMicroservice.Models.DTO.ChatCreateDto.ChatName">
+            <summary>
+            Название чата (опционально).
+            </summary>
+        </member>
+        <member name="P:ChatMicroservice.Models.DTO.ChatCreateDto.IsGroup">
+            <summary>
+            Указывает, является ли чат групповым.
+            </summary>
+        </member>
+    </members>
+</doc>

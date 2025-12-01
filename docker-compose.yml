@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  chat_microservice:
+    build:
+      context: ./ChatMicroservice
+      dockerfile: Dockerfile
+    ports:
+      - "5184:80"
+    depends_on:
+      - user_microservice
+      - message_microservice
+
+  message_microservice:
+    build:
+      context: ./MessageMicroservice
+      dockerfile: Dockerfile
+    ports:
+      - "5185:80"
+    depends_on:
+      - user_microservice
+
+  user_microservice:
+    build:
+      context: ./UserMicroservice
+      dockerfile: Dockerfile
+    ports:
+      - "5183:80"

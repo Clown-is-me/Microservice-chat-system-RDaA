@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UserMicroservice</name>
+    </assembly>
+    <members>
+        <member name="T:UserMicroservice.Controllers.UsersController">
+            <summary>
+            public class UsersController : ControllerBase
+            </summary>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.#ctor(UserMicroservice.Context.ApplicationContext,Microsoft.Extensions.Configuration.IConfiguration,Microsoft.Extensions.Logging.ILogger{UserMicroservice.Controllers.UsersController})">
+            <summary>
+            public UsersController
+            </summary>
+            <param name="context"></param>
+            <param name="configuration"></param>
+            <param name="logger"></param>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.ValidateTokenAndGetUserId(System.String)">
+            <summary>
+            Проверяет токен и возвращает ID пользователя.
+            </summary>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.GetUser(System.Guid)">
+            <summary>
+            Get user by ID including profile settings.
+            </summary>
+            <param name="id">User ID.</param>
+            <returns>User with profile settings.</returns>
+            <response code="200">Returns the user data including profile settings.</response>
+            <response code="404">If the user is not found.</response>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.CreateUser(UserMicroservice.Models.DTO.UserRegistrationDto)">
+            <summary>
+            Registers a new user.
+            </summary>
+            <param name="userRegistrationDto">User data transfer object containing email and plain text password.</param>
+            <returns>Created user.</returns>
+            <response code="201">Returns the newly created user</response>
+            <response code="400">If the email or password is missing</response>
+            <response code="409">If a user with the same email already exists</response>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.Login(UserMicroservice.Models.DTO.UserLoginDto)">
+            <summary>
+            User login with either Email/Password or Username/Password.
+            </summary>
+            <param name="userLoginDto">User data transfer object containing either username or email, and plain text password.</param>
+            <returns>Login status with JWT token.</returns>
+            <response code="200">Returns the JWT token.</response>
+            <response code="401">If the login credentials are invalid.</response>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.Logout">
+            <summary>
+            Logout a user and mark them as inactive.
+            </summary>
+            <returns>Logout status message.</returns>
+            <response code="200">Returns a success message indicating the user has been logged out.</response>
+            <response code="401">If the user is not authenticated or the token is invalid.</response>
+            <response code="404">If the user is not found.</response>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.PatchProfileSettings(UserMicroservice.Models.DTO.UserProfileUpdateDto)">
+            <summary>
+            Update the current user's profile settings.
+            </summary>
+            <param name="userProfileUpdateDto">The user profile update data transfer object.</param>
+            <returns>Updated user profile settings.</returns>
+            <response code="200">Returns the updated user data.</response>
+            <response code="401">If the user is not authenticated.</response>
+            <response code="404">If the user is not found.</response>
+        </member>
+        <member name="M:UserMicroservice.Controllers.UsersController.GetCurrentUser">
+            <summary>
+            Retrieves the current authenticated user profile using JWT.
+            </summary>
+            <returns>Current authenticated user.</returns>
+            <response code="200">Returns the current user's information</response>
+            <response code="401">If the user is not authenticated</response>
+            <response code="404">If the user is not found</response>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserLoginDto.UsernameOrEmail">
+            <summary>
+            Gets or sets the username or email of the user
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserLoginDto.Password">
+            <summary>
+            Gets or sets the password of the user.
+            </summary>
+        </member>
+        <member name="T:UserMicroservice.Models.DTO.UserProfileUpdateDto">
+            <summary>
+            Data Transfer Object for updating user profile settings.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserProfileUpdateDto.Username">
+            <summary>
+            Gets or sets the username for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserProfileUpdateDto.ProfilePicture">
+            <summary>
+            Gets or sets the profile picture URL for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserProfileUpdateDto.Theme">
+            <summary>
+            Gets or sets the theme preference for the user's profile.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserProfileUpdateDto.Language">
+            <summary>
+            Gets or sets the language preference for the user's profile.
+            </summary>
+        </member>
+        <member name="T:UserMicroservice.Models.DTO.UserRegistrationDto">
+            <summary>
+            User data transfer object containing email and plain text password.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserRegistrationDto.Email">
+            <summary>
+            Gets or sets the email of the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserRegistrationDto.Username">
+            <summary>
+            Gets or sets the username of the user
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.DTO.UserRegistrationDto.Password">
+            <summary>
+            Gets or sets the password of the user.
+            </summary>
+        </member>
+        <member name="T:UserMicroservice.Models.ProfileSetting">
+            <summary>
+            Represents the profile settings for a user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.ProfileSetting.SettingsId">
+            <summary>
+            Gets or sets the unique identifier for the profile settings.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.ProfileSetting.UserId">
+            <summary>
+            Gets or sets the unique identifier for the associated user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.ProfileSetting.Theme">
+            <summary>
+            Gets or sets the theme preference for the user's profile.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.ProfileSetting.Language">
+            <summary>
+            Gets or sets the language preference for the user's profile.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.ProfileSetting.User">
+            <summary>
+            Navigation property to the associated user.
+            </summary>
+        </member>
+        <member name="T:UserMicroservice.Models.User">
+            <summary>
+            Represents a user in the system.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.UserId">
+            <summary>
+            Gets or sets the unique identifier for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.Username">
+            <summary>
+            Gets or sets the username for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.Email">
+            <summary>
+            Gets or sets the email address for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.PasswordHash">
+            <summary>
+            Gets or sets the hashed password for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.ProfilePicture">
+            <summary>
+            Gets or sets the profile picture URL for the user.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.Status">
+            <summary>
+            Gets or sets the status of the user (e.g., Active, Inactive).
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.CreatedAt">
+            <summary>
+            Gets or sets the date and time when the user was created.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.LastLogin">
+            <summary>
+            Gets or sets the date and time when the user last logged in.
+            </summary>
+        </member>
+        <member name="P:UserMicroservice.Models.User.ProfileSetting">
+            <summary>
+            Gets or sets the user's profile settings.
+            </summary>
+        </member>
+    </members>
+</doc>
