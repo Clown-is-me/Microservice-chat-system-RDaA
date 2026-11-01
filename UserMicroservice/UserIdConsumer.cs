@@ -26,21 +26,39 @@ public class UserIdConsumer : BackgroundService
         _queueRequest = _configuration["RabbitMQ:RequestQueueUId"]!;
         _queueResponse = _configuration["RabbitMQ:ResponseQueueUId"]!; 
         
-        var factory = _configuration.GetSection("RabbitMQ").Get<ConnectionFactory>();
-        _connection = factory!.CreateConnection();
-        _channel = _connection.CreateModel();
+        try
+        {
+            var factory = _configuration.GetSection("RabbitMQ").Get<ConnectionFactory>();
+            _connection = factory!.CreateConnection();
+            _channel = _connection.CreateModel();
 
-        // Declare the queue that this service will consume from
-        _channel.QueueDeclare(queue: _queueRequest, durable: true, exclusive: false, autoDelete: false, arguments: null);
-        _channel.QueueDeclare(queue: _queueResponse, durable: true, exclusive: false, autoDelete: false, arguments: null);
+            // Declare the queue that this service will consume from
+            _channel.QueueDeclare(queue: _queueRequest, durable: true, exclusive: false, autoDelete: false, arguments: null);
+            _channel.QueueDeclare(queue: _queueResponse, durable: true, exclusive: false, autoDelete: false, arguments: null);
 
-        // Set QoS (Quality of Service) to limit how many messages can be sent to a consumer at a time
-        _channel.BasicQos(prefetchSize: 0, prefetchCount: 5, global: false);
+            // Set QoS (Quality of Service) to limit how many messages can be sent to a consumer at a time
+            _channel.BasicQos(prefetchSize: 0, prefetchCount: 5, global: false);
+        }
+        catch (Exception ex)
+        {
+            // Log error but don't crash the service
+            Console.WriteLine($"RabbitMQ connection failed: {ex.Message}");
+            // Create dummy connection to avoid null references
+            _connection = null;
+            _channel = null;
+        }
     }
 
     // Main processing method to consume messages
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        if (_channel == null)
+        {
+            // RabbitMQ not available, skip consumption
+            Console.WriteLine("RabbitMQ not available, skipping message consumption");
+            return Task.CompletedTask;
+        }
+        
         var consumer = new EventingBasicConsumer(_channel);
         consumer.Received += async (model, ea) =>
         {

@@ -78,6 +78,18 @@
             <response code="401">If the user is not authenticated</response>
             <response code="404">If the user is not found</response>
         </member>
+        <member name="T:UserMicroservice.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:UserMicroservice.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:UserMicroservice.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:UserMicroservice.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
         <member name="P:UserMicroservice.Models.DTO.UserLoginDto.UsernameOrEmail">
             <summary>
             Gets or sets the username or email of the user

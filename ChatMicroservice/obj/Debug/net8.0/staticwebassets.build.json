@@ -1,11 +1,12 @@
 {
   "Version": 1,
-  "Hash": "qBa8nZTcaxys6QEWcMUhFOXzk9srbkKtrZLUBI4IXd8=",
+  "Hash": "htF3weFHbcoCx752ywLwEONBNCll3N3K8LDmMDpg3zQ=",
   "Source": "ChatMicroservice",
   "BasePath": "_content/ChatMicroservice",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [],
-  "Assets": []
+  "Assets": [],
+  "Endpoints": []
 }

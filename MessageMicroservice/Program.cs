@@ -141,4 +141,11 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+// Apply migrations and create database on startup
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
+    context.Database.Migrate();
+}
+
 app.Run();

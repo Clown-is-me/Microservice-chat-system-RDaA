@@ -48,6 +48,15 @@
             Добавляет участника в чат по ChatId и UserName участника.
             </summary>
         </member>
+        <member name="T:ChatMicroservice.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:ChatMicroservice.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ChatMicroservice.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
         <member name="P:ChatMicroservice.Models.DTO.ChatCreateDto.ChatName">
             <summary>
             Название чата (опционально).

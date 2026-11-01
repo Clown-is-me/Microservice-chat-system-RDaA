@@ -1,6 +1,45 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: master
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  user_microservice:
+    build:
+      context: ./UserMicroservice
+      dockerfile: Dockerfile
+    ports:
+      - "5183:80"
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=UserDB;Username=postgres;Password=1861
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=myuser
+      - RabbitMQ__Password=mypassword
+
   chat_microservice:
     build:
       context: ./ChatMicroservice
@@ -8,8 +47,16 @@ services:
     ports:
       - "5184:80"
     depends_on:
+      - postgres
+      - rabbitmq
       - user_microservice
-      - message_microservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=ChatDB;Username=postgres;Password=1861
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=myuser
+      - RabbitMQ__Password=mypassword
 
   message_microservice:
     build:
@@ -18,11 +65,18 @@ services:
     ports:
       - "5185:80"
     depends_on:
+      - postgres
+      - rabbitmq
       - user_microservice
+      - chat_microservice
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=MessageDB;Username=postgres;Password=1861
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=myuser
+      - RabbitMQ__Password=mypassword
 
-  user_microservice:
-    build:
-      context: ./UserMicroservice
-      dockerfile: Dockerfile
-    ports:
-      - "5183:80"
+volumes:
+  postgres_data:
+  rabbitmq_data:
